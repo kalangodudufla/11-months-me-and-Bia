@@ -1,0 +1,361 @@
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --pink:        #ff4d8d;
+  --pink-glow:   rgba(255, 77, 141, 0.35);
+  --pink-dim:    rgba(255, 77, 141, 0.12);
+  --bg:          #0d0d0d;
+  --card-bg:     #161616;
+  --surface:     #1f1f1f;
+  --border:      #2a2a2a;
+  --text:        #f0f0f0;
+  --muted:       #888;
+  --radius:      20px;
+  --font-body:   'DM Sans', sans-serif;
+  --font-display:'Playfair Display', serif;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   CORAÇÕES DE FUNDO
+   ============================================================ */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  bottom: -60px;
+  font-size: 1rem;
+  opacity: 0;
+  animation: floatHeart linear infinite;
+  user-select: none;
+  color: var(--pink);
+  filter: blur(0.5px);
+}
+
+@keyframes floatHeart {
+  0%   { transform: translateY(0) scale(0.8); opacity: 0; }
+  10%  { opacity: 0.18; }
+  90%  { opacity: 0.08; }
+  100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+}
+
+/* ============================================================
+   CARD PRINCIPAL
+   ============================================================ */
+main.card {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  width: calc(100% - 32px);
+  margin: 40px auto 60px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 36px 28px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  box-shadow:
+    0 0 60px rgba(0,0,0,0.6),
+    0 0 0 1px rgba(255,255,255,0.03);
+}
+
+/* ============================================================
+   FOTO DO CASAL
+   ============================================================ */
+.photo-wrapper {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  flex-shrink: 0;
+}
+
+.couple-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--pink);
+  display: block;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.couple-photo:hover {
+  transform: scale(1.04);
+  filter: brightness(1.1);
+}
+
+/* Halo rosa atrás da foto */
+.photo-glow {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--pink-glow) 0%, transparent 70%);
+  animation: pulse 3s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.06); }
+}
+
+/* ============================================================
+   MENSAGEM
+   ============================================================ */
+.message {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  text-align: center;
+  color: #e8e8e8;
+  letter-spacing: 0.01em;
+  padding: 0 4px;
+  opacity: 0;
+  animation: fadeIn 1.6s ease forwards 0.5s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   CONTADOR
+   ============================================================ */
+.counter-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  animation: fadeIn 1.6s ease forwards 1s;
+  opacity: 0;
+}
+
+.counter-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.counter {
+  font-size: 2.6rem;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: var(--pink);
+  text-shadow: 0 0 18px var(--pink-glow);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.counter-sub {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ============================================================
+   PLAYER
+   ============================================================ */
+.player {
+  width: 100%;
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid var(--border);
+  animation: fadeIn 1.6s ease forwards 1.4s;
+  opacity: 0;
+}
+
+/* Info da faixa */
+.track-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.track-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--pink-dim);
+  border: 1px solid var(--pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--pink);
+  text-shadow: 0 0 10px var(--pink-glow);
+  flex-shrink: 0;
+}
+
+.track-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.track-name {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-artist {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* Barra de progresso */
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 99px;
+  cursor: pointer;
+  position: relative;
+  transition: height 0.2s;
+}
+
+.progress-bar:hover {
+  height: 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--pink);
+  border-radius: 99px;
+  transition: width 0.3s linear;
+  box-shadow: 0 0 6px var(--pink-glow);
+}
+
+.progress-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background: var(--pink);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--pink-glow);
+  opacity: 0;
+  transition: opacity 0.2s, left 0.3s linear;
+}
+
+.progress-bar:hover .progress-thumb {
+  opacity: 1;
+}
+
+/* Tempo */
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: -6px;
+}
+
+/* Controles */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.ctrl-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 6px;
+}
+
+.ctrl-btn:hover {
+  color: var(--pink);
+}
+
+.play-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--pink);
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 18px var(--pink-glow);
+  padding-left: 3px; /* ícone play levemente deslocado */
+}
+
+.play-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 28px var(--pink-glow);
+}
+
+.play-btn:active {
+  transform: scale(0.96);
+}
+
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
+@media (max-width: 480px) {
+  main.card {
+    padding: 28px 18px 26px;
+    gap: 22px;
+  }
+
+  .photo-wrapper {
+    width: 180px;
+    height: 180px;
+  }
+
+  .counter {
+    font-size: 2rem;
+  }
+
+  .message {
+    font-size: 0.97rem;
+  }
+}
